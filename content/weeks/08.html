@@ -35,7 +35,7 @@
 
 <p>对任一单位方向 v，中心化向量可分为沿轴的影子和垂直剩余。由勾股关系，总平方长度固定，影子越长，剩余越短。因此最大化保留的平方投影之和，等价于最小化正交重建误差 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mo>∑</mo><mi>i</mi></msub><msup><mrow><mo stretchy="true" form="prefix">‖</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mover><mi>x</mi><mo accent="true">̂</mo></mover><mi>i</mi></msub><mo stretchy="true" form="postfix">‖</mo></mrow><mn>2</mn></msup></mrow></semantics></math>。</p>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="原始散点及一维重建"><img src="../../assets/notes/08/Lecture8a-030-1.webp" alt="原始散点及一维重建" style="max-width:100%;height:auto"></div><figcaption>左侧红点是重建，排在经过样本中心的直线上；右侧每个横坐标只描述沿这条线的位置。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="原始散点及一维重建"><img width="1366" height="638" src="../../assets/notes/08/Lecture8a-030-1.webp" alt="原始散点及一维重建" style="max-width:100%;height:auto"></div><figcaption>左侧红点是重建，排在经过样本中心的直线上；右侧每个横坐标只描述沿这条线的位置。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">去掉均值，量沿轴走多远，再沿同一轴走回去并加回均值。</p>
 
@@ -58,7 +58,7 @@
 
 <p>课件云团的两特征值约 16.42 和 1.82；主轴方向约 (0.725,0.689)。把特征值开方，就得到沿对应主轴的标准差。课件的数学式用 N，代码用默认分母 N−1 的样本协方差；两者相差统一倍数，排序与方向相同。PCA.components_ 每一行是一条轴。鸢尾花 4 维到 2 维图将真实类别用于着色。把列除以各自标准差会改变相对尺度和主轴，例如厘米改毫米后该列方差增百倍；按列标准化与只减均值是两种操作。</p>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="协方差椭圆和两条特征方向"><img src="../../assets/notes/08/Lecture8a-025-1.webp" alt="协方差椭圆和两条特征方向" style="max-width:100%;height:auto"></div><figcaption>长箭头沿点云伸展最广方向，短箭头与它垂直。等密度椭圆的概率解释另需高斯分布假设，PCA 的投影计算可直接用于样本。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="协方差椭圆和两条特征方向"><img width="1118" height="826" src="../../assets/notes/08/Lecture8a-025-1.webp" alt="协方差椭圆和两条特征方向" style="max-width:100%;height:auto"></div><figcaption>长箭头沿点云伸展最广方向，短箭头与它垂直。等密度椭圆的概率解释另需高斯分布假设，PCA 的投影计算可直接用于样本。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">轴告诉你往哪看，特征值告诉你沿轴还剩多少变化。</p>
 
@@ -85,7 +85,7 @@ pred = clf.predict(Wt[:, :20])</code></pre>
 
 <p>重建还能去噪。若随机亮暗改动多沿被丢弃的方向，投影再重建便消去那些分量，也可能抹掉真实细节。8a 数字演示在加独立高斯噪声的训练图上拟合 10 个主成分，对另一些带噪图重建。干净数据学习的脸部子空间将在实验章对照。</p>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="数字图像去噪前后的对照"><img src="../../assets/notes/08/Lecture8a-064-1.webp" alt="数字图像去噪前后的对照" style="max-width:100%;height:auto"></div><figcaption>从上到下为原图、带噪图和重建图。读同一列，能看出笔画变平滑，有些形状也被改动。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="数字图像去噪前后的对照"><img width="1450" height="596" src="../../assets/notes/08/Lecture8a-064-1.webp" alt="数字图像去噪前后的对照" style="max-width:100%;height:auto"></div><figcaption>从上到下为原图、带噪图和重建图。读同一列，能看出笔画变平滑，有些形状也被改动。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">方差问保留多少波动，分类问保留哪些有助识别的差别。</p>
 
@@ -171,7 +171,7 @@ pred = clf.predict(Wt[:, :20])</code></pre>
 
 <div class="worked-example"><p class="callout-title">教学示例</p><p>若主题向量 (2,1,0) 的权重为 3，贡献为 (6,3,0)。主题翻倍、权重减半，结果仍为 (6,3,0)，可见非负并不固定尺度，更不保证权重和等于 1。课件中五主题 NMF 的若干邮件只对少数主题有明显权重，这种多数条目为零或接近零的表示称为稀疏。非负本身不保证每行都稀疏。</p></div>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="四封邮件的 LSA 与 NMF 权重图"><img src="../../assets/notes/08/Lecture8a-135-1.webp" alt="四封邮件的 LSA 与 NMF 权重图" style="max-width:100%;height:auto"></div><figcaption>同一列是一封信，上下比较带符号的 LSA 与非负 NMF；下排一些柱几乎消失。柱高是重建权重。课件的归一化 TF 可解读为经验词频，普通 TF-IDF 的条目不自动是概率。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="四封邮件的 LSA 与 NMF 权重图"><img width="1450" height="713" src="../../assets/notes/08/Lecture8a-135-1.webp" alt="四封邮件的 LSA 与 NMF 权重图" style="max-width:100%;height:auto"></div><figcaption>同一列是一封信，上下比较带符号的 LSA 与非负 NMF；下排一些柱几乎消失。柱高是重建权重。课件的归一化 TF 可解读为经验词频，普通 TF-IDF 的条目不自动是概率。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">想把主题当成可加的材料就约束符号，要当作概率还须另行归一化或建模。</p>
 
@@ -196,7 +196,7 @@ pred = clf.predict(Wt[:, :20])</code></pre>
 
 <details class="prerequisite"><summary>基础补充 · Centering a kernel（核中心化）</summary><p>若 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">(</mo><mtable><mtr><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd></mtr><mtr><mtd columnalign="center" style="text-align: center"><mn>0</mn></mtd><mtd columnalign="center" style="text-align: center"><mn>4</mn></mtd></mtr></mtable><mo stretchy="true" form="postfix">)</mo></mrow></mrow></semantics></math>，行均值、列均值、总均值都是 2。左上新值为 4−2−2+2=2，右上为 0−2−2+2=−2。中心化的相似度出现负值是正常的。</p></details>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="多项式核产生弯曲的等分数线"><img src="../../assets/notes/08/Lecture8b-018-1.webp" alt="多项式核产生弯曲的等分数线" style="max-width:100%;height:auto"></div><figcaption>左边虚线是相同一维核分数的位置；右边将相同观测画在一维轴上。与普通 PCA 的平行等值线对照，二次核能顺应部分曲率。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="多项式核产生弯曲的等分数线"><img width="1450" height="714" src="../../assets/notes/08/Lecture8b-018-1.webp" alt="多项式核产生弯曲的等分数线" style="max-width:100%;height:auto"></div><figcaption>左边虚线是相同一维核分数的位置；右边将相同观测画在一维轴上。与普通 PCA 的平行等值线对照，二次核能顺应部分曲率。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">一个新样本先与训练点比较，再把这些相似度按主轴系数相加。</p>
 
@@ -213,7 +213,7 @@ pred = clf.predict(Wt[:, :20])</code></pre>
 
 <p>数字示例把 8×8 图展成 64 维，80/20 划分，γ=0.001。每条主成分选特征向量系数最大的五张和最小的五张，横向对照笔画。图中用的是单位特征向量的条目，同一行除以同一正的根号特征值不改变排序。接着一次拟合 60 个核分量，取前 5、10、…、60 个供逻辑回归，在训练部分五折选择正则化强度。同图普通 PCA 和原始输入作基线；不同数据与参数未必保留此处的差距。N 个样本有 N² 个训练核元素，预测也要能与训练样本计算相似度。</p>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="数字分类准确率与核主成分数量"><img src="../../assets/notes/08/Lecture8b-045-1.webp" alt="数字分类准确率与核主成分数量" style="max-width:100%;height:auto"></div><figcaption>横轴是保留分量数，纵轴是该次划分的测试准确率。比较同一列的两条曲线和原始特征的参考线，观察收益在哪些维数出现。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="数字分类准确率与核主成分数量"><img width="1108" height="742" src="../../assets/notes/08/Lecture8b-045-1.webp" alt="数字分类准确率与核主成分数量" style="max-width:100%;height:auto"></div><figcaption>横轴是保留分量数，纵轴是该次划分的测试准确率。比较同一列的两条曲线和原始特征的参考线，观察收益在哪些维数出现。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">线性主成分可看像素图，核主成分可看哪些训练样本贡献相反。</p>
 
@@ -238,7 +238,7 @@ pred = clf.predict(Wt[:, :20])</code></pre>
 
 <p>课件给 1,500 个 Swiss roll（瑞士卷）样本着色，颜色表示沿卷的生成位置。分别用 5、10、15、50、100 个近邻：太少时局部信息不稳、可能不连通；太多时可能跨过两层卷纸，重建就学错了邻居。颜色仅用于检查展开顺序。</p>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="不同邻居数下的 LLE 瑞士卷"><img src="../../assets/notes/08/Lecture8b-057-1.webp" alt="不同邻居数下的 LLE 瑞士卷" style="max-width:100%;height:auto"></div><figcaption>先用左上原图确认颜色沿卷变化，再比较标有邻居数的各面板；看颜色顺序有没有折叠，而非只看图形宽度。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="不同邻居数下的 LLE 瑞士卷"><img width="1450" height="755" src="../../assets/notes/08/Lecture8b-057-1.webp" alt="不同邻居数下的 LLE 瑞士卷" style="max-width:100%;height:auto"></div><figcaption>先用左上原图确认颜色沿卷变化，再比较标有邻居数的各面板；看颜色顺序有没有折叠，而非只看图形宽度。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">先记住每点怎样由邻居拼起来，再在低维保住这份配方。</p>
 
@@ -284,7 +284,7 @@ pred = clf.predict(Wt[:, :20])</code></pre>
 
 <div class="worked-example"><p class="callout-title">教学示例</p><p>教学图上一串相邻点 A—B—C—D 各边长 1，卷起以后 A 与 D 的直线距离也许只有 0.2。若图中没有 A—D 边，则最短路径仍长 3，鼓励嵌入把它们拉开。若邻域过大连上 A—D，算出的路只剩 0.2。若过小而漏掉 B—C，两端甚至无法连通。</p></div>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="瑞士卷的测地邻域大小对照"><img src="../../assets/notes/08/Lecture8b-074-1.webp" alt="瑞士卷的测地邻域大小对照" style="max-width:100%;height:auto"></div><figcaption>对照不同邻居数，观察方片内部的空洞及颜色连续性；邻居少会让路绕行，邻居太多又会跨层。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="瑞士卷的测地邻域大小对照"><img width="1450" height="959" src="../../assets/notes/08/Lecture8b-074-1.webp" alt="瑞士卷的测地邻域大小对照" style="max-width:100%;height:auto"></div><figcaption>对照不同邻居数，观察方片内部的空洞及颜色连续性；邻居少会让路绕行，邻居太多又会跨层。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">MDS 接受距离表，Isomap 先决定能沿哪些边走再造距离表。</p>
 
@@ -324,7 +324,7 @@ pred = clf.predict(Wt[:, :20])</code></pre>
 
 <p>课件用 5、15、30、60、100 的困惑度比较同一卷；数字图使用 0 至 5 的 8×8 图，六种方法形成不同二维排列。观察同一类数字附近是否多为相似笔画，并比较混杂区域。方法取舍：保局部线性用 LLE，保图路径用 Isomap，保邻居相似概率用 t-SNE。它们的基础推导直接优化训练样本位置；普通 t-SNE 或 MDS 没有简单的独立新点投影公式。具有显式核坐标的 KPCA 可直接处理新点，部分 Isomap、LLE 实现另提供样本外扩展，应按具体方法判断。</p>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="数字 0 至 5 的谱嵌入与 t-SNE"><img src="../../assets/notes/08/Lecture8b-096-1.webp" alt="数字 0 至 5 的谱嵌入与 t-SNE" style="max-width:100%;height:auto"></div><figcaption>左右是同一批数字的两种排列，右图局部出现同色数字群；图的方向和群间空白没有统一的原始单位。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="数字 0 至 5 的谱嵌入与 t-SNE"><img width="1450" height="593" src="../../assets/notes/08/Lecture8b-096-1.webp" alt="数字 0 至 5 的谱嵌入与 t-SNE" style="max-width:100%;height:auto"></div><figcaption>左右是同一批数字的两种排列，右图局部出现同色数字群；图的方向和群间空白没有统一的原始单位。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">t-SNE 让常作邻居的样本仍见得到彼此；图上远处留多大空白不能当量尺。</p>
 
@@ -348,7 +348,7 @@ trainW = pca.fit_transform(trainX)
 testW = pca.transform(testX)
 # trainW.shape == (320, 9)</code></pre>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="平均脸与九张 PCA 基图"><img src="../../assets/notes/08/lab-17.webp" alt="平均脸与九张 PCA 基图" style="max-width:100%;height:auto"></div><figcaption>同尺度位置比较首张平均脸与后续方向。第二基图体现左右光照差，另一些在镜框附近有明显响应。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="平均脸与九张 PCA 基图"><img width="464" height="230" src="../../assets/notes/08/lab-17.webp" alt="平均脸与九张 PCA 基图" style="max-width:100%;height:auto"></div><figcaption>同尺度位置比较首张平均脸与后续方向。第二基图体现左右光照差，另一些在镜框附近有明显响应。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">先确定每一行代表谁，再确定每一列测的是什么。</p>
 
@@ -388,7 +388,7 @@ testW = pca.transform(testX)
 
 <div class="table-wrap"><table><thead><tr><th>破坏方式</th><th>带噪平均 PSNR</th><th>重建平均 PSNR</th></tr></thead><tbody><tr><td>Gaussian（高斯）</td><td>15.68 dB</td><td>25.02 dB</td></tr><tr><td>Salt and pepper（椒盐）</td><td>15.53 dB</td><td>24.65 dB</td></tr><tr><td>Black square（遮挡）</td><td>14.43 dB</td><td>15.66 dB</td></tr></tbody></table></div>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="三种破坏下的人脸重建"><img src="../../assets/notes/08/lab-56.webp" alt="三种破坏下的人脸重建" style="max-width:100%;height:auto"></div><figcaption>每行从左到右看原脸、受扰、恢复。像素独立扰动多被舍弃方向吸收，连续遮挡则同时移除了大片真实信息，投影还保留部分暗块。　窄屏可横向滑动。</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="三种破坏下的人脸重建"><img width="423" height="424" src="../../assets/notes/08/lab-56.webp" alt="三种破坏下的人脸重建" style="max-width:100%;height:auto"></div><figcaption>每行从左到右看原脸、受扰、恢复。像素独立扰动多被舍弃方向吸收，连续遮挡则同时移除了大片真实信息，投影还保留部分暗块。　窄屏可横向滑动。</figcaption></figure>
 
 <p class="memory-cue">识别比身份，去噪比干净图；两种任务选出的维数可以不同。</p>
 

@@ -14,7 +14,7 @@
 <p>假设要识别数字 3。你可以手写规则：右边有两段弧线、左边开口。但有人写得倾斜，有人把弧线连起来，数字 8 也可能没有封闭。每加一种写法，规则就变得更复杂。<strong>Machine Learning（机器学习，ML）</strong>的思路是收集示例，让计算机根据数据调整一个可计算的规则，而不是由人穷举每种字形的判断条件。</p>
 <p>Arthur Samuel 在 1959 年描述了机器学习：使计算机获得学习能力，而不必为每种行为逐条编写明确规则；并以计算机通过自我对弈学习西洋跳棋为例。这里仍然需要编程：人要规定数据表示、模型、学习过程和评价方式。所谓“自动学习”，主要指模型中的具体规则或数值由经验来决定。</p>
 <p>手写数字例子把一幅 28 × 28 的图像转换成长度为 784 的 <strong>Feature vector（特征向量）</strong>。可以想象按固定顺序把每一行的像素接在后面：每个坐标记录一个位置的像素值。784 是输入描述的长度，不是数字类别数；最终要判断的类别通常是 0 到 9，共 10 类。图像展平不会凭空增加信息，而且所有样本必须使用相同的排列顺序。</p>
-<figure><a href="../../assets/notes/01/figure-01.png" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-01.png" alt="课件中的手写数字变体以及28乘28图像转换为784维向量的说明" decoding="async" loading="lazy"></a><figcaption>先观察右下角同一数字的不同写法，再看左侧“28×28 → 784”——学习要处理的是这些变化中的共同规律。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-01.png" title="查看原尺寸配图" class="image-link"><img width="1600" height="1200" src="../../assets/notes/01/figure-01.png" alt="课件中的手写数字变体以及28乘28图像转换为784维向量的说明" decoding="async" loading="lazy"></a><figcaption>先观察右下角同一数字的不同写法，再看左侧“28×28 → 784”——学习要处理的是这些变化中的共同规律。</figcaption></figure>
 
 </section>
 
@@ -75,7 +75,7 @@
 <div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：本课后续分类器与回归模型都以输入和目标输出的对应关系为基础。</span></div>
 <p><strong>Supervised Learning（监督学习）</strong>的训练数据同时含有输入和目标输出。数字图像是输入，正确数字是输出，也称 <strong>Label（标签）</strong>。监督的含义是训练时有可比较的目标，不是每次预测都需要老师在旁边指导。学习算法根据很多输入—输出配对调整一个函数，使新输入也能得到合理输出。</p>
 <h4>Classification and Regression（分类与回归）</h4><div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：输出的语义决定该学习任务应选什么模型与评价方法。</span></div><p><strong>Classification（分类）</strong>输出离散类别，例如“这是 3 还是 8”。即使类别用数字编码，这些数字仍然是类别名称，不能因此把它当成回归。<strong>Regression（回归）</strong>输出数量，例如根据地区特征预测预期寿命；65 岁与 66 岁之间的数值差有意义。因此，先看输出的语义，才能确定任务类型。</p>
-<figure><a href="../../assets/notes/01/figure-02.png" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-02.png" alt="监督学习原图，左侧数字分类分界线，右侧医生数量与女性预期寿命的回归示例" decoding="async" loading="lazy"></a><figcaption>左侧分界线用于区分两个类别；坐标未在课件中赋予具体像素含义，不应擅自解释为某两个特定特征。右图横轴是 1975 年每百万人中的医生数，纵轴是女性预期寿命。对横轴 2500 的提问是在要求数值预测；这张散点图本身不能证明增加医生数会造成图中幅度的寿命增长。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-02.png" title="查看原尺寸配图" class="image-link"><img width="1600" height="1200" src="../../assets/notes/01/figure-02.png" alt="监督学习原图，左侧数字分类分界线，右侧医生数量与女性预期寿命的回归示例" decoding="async" loading="lazy"></a><figcaption>左侧分界线用于区分两个类别；坐标未在课件中赋予具体像素含义，不应擅自解释为某两个特定特征。右图横轴是 1975 年每百万人中的医生数，纵轴是女性预期寿命。对横轴 2500 的提问是在要求数值预测；这张散点图本身不能证明增加医生数会造成图中幅度的寿命增长。</figcaption></figure>
 <p class="example worked-example"><strong>教学示例。</strong>同样使用房屋面积作输入，输出“房价多少元”是回归；输出“是否高于某个预算”是分类。输入可以相同，任务类型由要预测的目标决定。真正训练时，已有房屋的价格或预算类别必须可供学习。</p>
 
 </section>
@@ -85,7 +85,7 @@
 <div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：它改变了训练信号与评价目标，是理解聚类和降维的前提。</span></div>
 <p><strong>Unsupervised Learning（无监督学习）</strong>的训练资料只提供输入，没有逐个样本的目标答案。课件用网页文档集合为例：即使没有人为标好“体育、财经、科技”，也可以研究哪些文档彼此相似。没有目标标签，不代表没有任何设计选择；我们仍要规定如何表示文档、如何衡量相似程度、希望找出怎样的结构。</p>
 <h4>Clustering（聚类）：发现相似样本的组</h4><div class="importance"><span class="rating">重要性：★★★★☆ · 4/5 重要方法</span><span>理由：后续聚类方法依赖“按相似性分组而非预测已知类别”的任务定义。</span></div><p><strong>Clustering（聚类）</strong>把相似样本组织成组。组号是算法找到结构后的标记，不自动等于人类想要的语义标签。</p><p class="example worked-example"><strong>教学示例。</strong>把没有主题标签的文档按词语使用的相似程度分组，可以发现一些组集中谈运动、另一些组集中谈商业；这些名称是读者对组的解释，而不是聚类必然能恢复的正确答案。课堂提醒，任意随机数据并不必然含有有用结构，算法返回分组之后还要检验其意义。</p><h4>Dimensionality Reduction and Visualization（降维与可视化）</h4><div class="importance"><span class="rating">重要性：★★★★☆ · 4/5 重要方法</span><span>理由：把高维样本压缩到少量坐标，是理解之后低维表示和可视化方法的基础。</span></div><p><strong>Visualization（可视化）</strong>则可以把高维数据投影到二维或三维，让人观察关系；与之相连的 <strong>Dimensionality reduction（降维）</strong>要用更少坐标表示数据。投影通常会舍弃部分信息，所以图上靠近、分开或重叠的含义，要结合采用的方法理解。例如把 784 维数字图像映射成二维点，平面上的两个坐标是新表示，不再分别对应两个原像素；这是对课件数字投影图的教学解释。</p>
-<figure><a href="../../assets/notes/01/figure-03.png" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-03.png" alt="原课件中的三组聚类和手写数字的二维投影" decoding="async" loading="lazy"></a><figcaption>左图用三个圈说明“发现群组”；右图把数字图像放入低维平面，便于观察局部邻近关系。数字显示出来是为了让读者理解图像内容，不等于算法训练时一定用到了这些标签。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-03.png" title="查看原尺寸配图" class="image-link"><img width="1600" height="1200" src="../../assets/notes/01/figure-03.png" alt="原课件中的三组聚类和手写数字的二维投影" decoding="async" loading="lazy"></a><figcaption>左图用三个圈说明“发现群组”；右图把数字图像放入低维平面，便于观察局部邻近关系。数字显示出来是为了让读者理解图像内容，不等于算法训练时一定用到了这些标签。</figcaption></figure>
 
 </section>
 
@@ -114,7 +114,7 @@
 <div class="importance"><span class="rating">重要性：★★★★☆ · 4/5 重要方法</span><span>理由：它提出评估模型所必需的泛化问题，避免只凭训练结果判断学习成功。</span></div>
 <p><strong>Learning Theory（学习理论）</strong>研究学习为什么有效，以及保证成立需要什么条件。课件列出三个问题：算法能表示哪类函数？需要多少数据？能否对未来测试误差给出界限？所谓“界限”不是预测下一张图一定对或错，而是在一定假设下限制整体表现可能有多差。</p>
 <h4>Generalization and Fitting（泛化与拟合表现）</h4><div class="importance"><span class="rating">重要性：★★★★★ · 5/5 核心基础</span><span>理由：能否从已见样本推广到未见样本，是判断学习是否成功的主标准。</span></div><p><strong>Generalization（泛化）</strong>指模型在未用于拟合的新数据上保持有用表现的能力。<strong>Training error（训练误差）</strong>来自学习时见过的数据，<strong>Test error（测试误差）</strong>来自用于评估的新数据。训练误差较低很容易由“记住训练例子”实现；真正关心的是这种改善能否转移到新样本。</p>
-<figure><a href="../../assets/notes/01/figure-04.png" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-04.png" alt="训练误差和测试误差随训练轮数变化的课件曲线" decoding="async" loading="lazy"></a><figcaption>横轴是 rounds（训练轮数，刻度非均匀线性间距），纵轴是 error（误差，图中未注明单位）。训练误差很早接近零，测试误差随后继续下降并仍高于它。这里不能把图误读成“测试误差在后期上升”，也不能从无单位的图读取精确百分比。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-04.png" title="查看原尺寸配图" class="image-link"><img width="1600" height="1200" src="../../assets/notes/01/figure-04.png" alt="训练误差和测试误差随训练轮数变化的课件曲线" decoding="async" loading="lazy"></a><figcaption>横轴是 rounds（训练轮数，刻度非均匀线性间距），纵轴是 error（误差，图中未注明单位）。训练误差很早接近零，测试误差随后继续下降并仍高于它。这里不能把图误读成“测试误差在后期上升”，也不能从无单位的图读取精确百分比。</figcaption></figure>
 <p><strong>Overfitting（过拟合）</strong>是模型对训练资料中的特有细节适应过度，从而未能良好推广；<strong>Underfitting（欠拟合）</strong>是连任务中的主要关系也没有学好。</p><h4>Regularization（正则化）：限制对训练细节的追随</h4><div class="importance"><span class="rating">重要性：★★★★☆ · 4/5 重要方法</span><span>理由：它提醒我们优化训练误差时还要控制模型的自由度，而不能无条件追求完全拟合。</span></div><p><strong>Regularization（正则化）</strong>是在学习过程中加入限制或偏好，以减少对训练细节的过度依赖。</p><p class="example worked-example"><strong>教学示例。</strong>如果一条极其曲折的曲线能穿过所有训练点，它也可能追随了测量噪声。对模型复杂程度加入限制，会让它在“穿过每个点”与“表达较稳定的整体关系”之间作取舍。代价可能是训练误差增加，而希望换取对新样本更可靠的表现；这种收益仍需独立验证，不能由限制本身保证。</p>
 <p class="note callout">判断过拟合需要比较训练和独立评价中的表现，并考虑任务、误差尺度和数据条件。单凭“训练很准”或“测试较差”一句话，不足以确定原因；评价集不同、任务困难或训练不充分都可能影响结果。</p>
 
@@ -148,7 +148,7 @@
 <p>原始图片、声音或文档并不总能直接传给任何学习算法。<strong>Feature Extraction（特征提取）</strong>先把每个样本写成具有一致含义的数值描述。数字图像可以展平为像素向量，也可以采用其他事先定义的表示；采用哪种表示会影响模型容易学到哪些差异。</p><p>课堂特别区分固定处理与可学习处理：把像素重排，或把已有的花朵测量属性拼成向量，可以不学习新参数；若用自监督任务先训练一个特征提取网络，这个模块本身也要训练。不能把所有特征提取都当成固定操作。</p>
 <p><strong>Model（模型）</strong>是用于计算输出的规则；<strong>Training（训练）</strong>是根据训练数据确定规则中可调整数值的过程。对于课件的分类示意图，训练得到一条把不同类别分开的边界。这个二维图用于解释“分开样本”的意义，不表示真实数字只有两个输入维度。</p>
 <p><strong>Prediction（预测）</strong>是将输入交给已经得到的模型并计算输出。训练与预测的目标不同：训练改变模型，预测使用模型。准备数据时还要保持样本顺序与标签对应，否则就相当于拿一张“3”的图像搭配“8”的答案学习。</p>
-<figure><a href="../../assets/notes/01/figure-05.png" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-05.png" alt="训练数据经过特征提取和训练，验证数据用于预测和误差计算的课件流程图" decoding="async" loading="lazy"></a><figcaption>按左到右读：Training Data（训练数据）经特征提取成为向量，训练模块得到分类器；Validation Data（验证数据）交给模型预测，然后计算 Error（错误率）。上方的 C=10 是示意性的超参数设定，21% 是该图的评价结果，均不是本笔记运行的实验。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-05.png" title="查看原尺寸配图" class="image-link"><img width="1600" height="1200" src="../../assets/notes/01/figure-05.png" alt="训练数据经过特征提取和训练，验证数据用于预测和误差计算的课件流程图" decoding="async" loading="lazy"></a><figcaption>按左到右读：Training Data（训练数据）经特征提取成为向量，训练模块得到分类器；Validation Data（验证数据）交给模型预测，然后计算 Error（错误率）。上方的 C=10 是示意性的超参数设定，21% 是该图的评价结果，均不是本笔记运行的实验。</figcaption></figure>
 
 </section>
 
@@ -167,7 +167,7 @@
 <p><strong>Validation data（验证数据）</strong>用于在候选方案之间做选择。课件展示 C=0.1、1、10 三种设置；每种设置在相同训练资料上训练，再对验证数据预测并计算误差。流程图分别给出 25%、10%、21%，因此按“验证错误率最低”的标准选中 C=1 所对应的候选模型。</p>
 <div class="table-wrap"><table><thead><tr><th>候选超参数</th><th>验证错误率（课件示意）</th><th>如何解释</th></tr></thead><tbody><tr><td>C=0.1</td><td>25%</td><td>当前比较中错误率最高</td></tr><tr><td>C=1</td><td>10%</td><td>按本次验证标准选中</td></tr><tr><td>C=10</td><td>21%</td><td>大于 C=1 对应误差；C 不是越大越好</td></tr></tbody></table></div>
 <p>这个例子的关键不是记住“C=1”，而是理解<strong>先训练，再在验证资料上比较</strong>。换了数据、特征或算法，这些数值就可能变化。“最低验证误差”是选择依据，不是对任何未来数据都最佳的数学保证。</p>
-<figure><a href="../../assets/notes/01/figure-06.png" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-06.png" alt="三种超参数训练出的模型用验证误差比较并选择10%的模型" decoding="async" loading="lazy"></a><figcaption>追踪三条候选路径到右侧误差，再看绿色勾选。候选模型都经历完整训练，验证集承担选择依据的角色。图中误差只用于说明方法。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-06.png" title="查看原尺寸配图" class="image-link"><img width="1600" height="1200" src="../../assets/notes/01/figure-06.png" alt="三种超参数训练出的模型用验证误差比较并选择10%的模型" decoding="async" loading="lazy"></a><figcaption>追踪三条候选路径到右侧误差，再看绿色勾选。候选模型都经历完整训练，验证集承担选择依据的角色。图中误差只用于说明方法。</figcaption></figure>
 
 </section>
 
@@ -197,7 +197,7 @@
 <div class="importance"><span class="rating">重要性：★★★★☆ · 4/5 重要方法</span><span>理由：区分模型开发与实际使用，才能理解训练成本和部署时的数据流。</span></div>
 <p><strong>Inference（推断）</strong>是模型确定后，对新输入计算输出。课件把它写作 Testing (Inference) Stage，强调训练阶段需要迭代和比较多种超参数，通常更慢；推断阶段使用已经估计好的模型，通常更快。“通常”不代表任何模型的推断都便宜，也不代表推断时可以省略训练所依赖的特征处理。</p>
 <p>还要区分“推断”和“计算测试分数”：推断只要有输入就能输出预测；计算错误率则还要有正确标签。如果给模型一张未知数字，它可以先输出“3”，但在知道正确答案前，我们并不知道这次预测是否正确。</p>
-<figure><a href="../../assets/notes/01/figure-07.png" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-07.png" alt="训练与推断阶段的课件分区图" decoding="async" loading="lazy"></a><figcaption>左框包含训练和验证选择，右框把最终模型用于新数据。右侧简化了特征提取步骤；实际使用时仍须让输入表示与训练时一致。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-07.png" title="查看原尺寸配图" class="image-link"><img width="1600" height="1200" src="../../assets/notes/01/figure-07.png" alt="训练与推断阶段的课件分区图" decoding="async" loading="lazy"></a><figcaption>左框包含训练和验证选择，右框把最终模型用于新数据。右侧简化了特征提取步骤；实际使用时仍须让输入表示与训练时一致。</figcaption></figure>
 
 </section>
 
@@ -924,7 +924,7 @@ plt.xlabel('x label')
 plt.title('my title')
 plt.show()</code></pre>
 <p>第一步在 0 到 2π 之间取 16 个点，含两个端点；第二步对每个 x 求 sin(x)，所以 x 与 y 有相同长度。<code>plot</code> 把对应的 (x,y) 画出来，后面的调用分别添加参考网格、说明轴含义的标签、标题，最后显示。课件的 Notebook 在这套内嵌配置下按单元格显示图；学习时应将其理解为该环境的工作方式，不是所有 Matplotlib 运行环境都会自动按“每个单元格一张图”组织。</p>
-<figure><a href="../../assets/notes/01/figure-08.png" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-08.png" alt="课件正弦曲线，横轴从零到约6.28，16个蓝色圆点以实线连接，纵轴从负1到1。" decoding="async" loading="lazy"></a><figcaption>先看横轴的取样位置，再看蓝色圆点是实际算出的 16 个值；连接线只是连接相邻样本点，因此呈折线，不能把它误认为已经计算了每一个中间位置。正峰值略低于 1，是因为这些点未恰好落在 π/2。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-08.png" title="查看原尺寸配图" class="image-link"><img width="1168" height="816" src="../../assets/notes/01/figure-08.png" alt="课件正弦曲线，横轴从零到约6.28，16个蓝色圆点以实线连接，纵轴从负1到1。" decoding="async" loading="lazy"></a><figcaption>先看横轴的取样位置，再看蓝色圆点是实际算出的 16 个值；连接线只是连接相邻样本点，因此呈折线，不能把它误认为已经计算了每一个中间位置。正峰值略低于 1，是因为这些点未恰好落在 π/2。</figcaption></figure>
 
 </section>
 <section>
@@ -975,7 +975,7 @@ plt.show()</code></pre>
 <p><strong>Poisson distribution（泊松分布）</strong>在本课用来描述固定时间区间内的到达次数，例如一定时间内收到多少通电话。可能值为 0、1、2、…，参数 λ&gt;0，PMF 为：</p>
 <div class="equation math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><msup><mi>e</mi><mrow><mo>−</mo><mi>λ</mi></mrow></msup><msup><mi>λ</mi><mi>x</mi></msup></mrow><mrow><mi>x</mi><mo>!</mo></mrow></mfrac><mo>,</mo><mspace width=".6em"></mspace><mi>x</mi><mo>∈</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo>,</mo><mo>…</mo><mo>}</mo></mrow></math></div>
 <p>x! 是 <strong>Factorial（阶乘）</strong>，即从 1 乘到 x，约定 0!=1；e 是自然指数的底。课件称 λ 为平均到达率。用于这个固定区间的计数 PMF 时，应把 λ 理解为<strong>该区间内的平均次数</strong>；若已知每单位时间的速率，需要先结合区间长度确定参数。教学示例：一分钟平均 2 通电话，令 λ=2，则恰好 3 通的概率为 e<sup>−2</sup>×2<sup>3</sup>/3!=0.135335×8/6≈0.180447；零通的概率为 e<sup>−2</sup>≈0.135335。平均为 2 不代表每分钟一定有两通。</p>
-<figure><a href="../../assets/notes/01/figure-09.svg" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-09.svg" alt="依据泊松公式绘制的lambda等于2的概率柱形图，次数为0至10，在1与2处概率最高约0.271。" decoding="async" loading="lazy"></a><figcaption>横轴 Arrival count（到达次数）只取整数，纵轴 Probability（概率）是每个整数的质量；1 与 2 的柱子同高，不能据此断言任何一分钟必然出现这两种结果。图仅画到 10，公式的支持集仍延伸到全部非负整数。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-09.svg" title="查看原尺寸配图" class="image-link"><img width="760" height="370" src="../../assets/notes/01/figure-09.svg" alt="依据泊松公式绘制的lambda等于2的概率柱形图，次数为0至10，在1与2处概率最高约0.271。" decoding="async" loading="lazy"></a><figcaption>横轴 Arrival count（到达次数）只取整数，纵轴 Probability（概率）是每个整数的质量；1 与 2 的柱子同高，不能据此断言任何一分钟必然出现这两种结果。图仅画到 10，公式的支持集仍延伸到全部非负整数。</figcaption></figure>
 <p class="note callout">示例 Poisson 公式下方的原图未成功保存在 PDF 中，只显示“No description has been provided for this image”。上图不是原图复原。材料没有给出从到达过程推导 Poisson 分布的完整假设与证明，所以不能因某数据是计数就断言一定服从此分布。</p>
 
 </section>
@@ -997,7 +997,7 @@ plt.show()</code></pre>
 <div class="equation math-display"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><mrow><mi>p</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><msqrt><mn>2</mn><mi>π</mi><msup><mi>σ</mi><mn>2</mn></msup></msqrt></mfrac><msup><mi>e</mi><mrow><mo>−</mo><mfrac><msup><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>μ</mi><mo stretchy="false">)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><msup><mi>σ</mi><mn>2</mn></msup></mrow></mfrac></mrow></msup></mrow></math></div>
 <p>先看指数中的 (x−μ)²：距离中心越远，平方差越大，负指数让密度降低；位于 μ 两侧相同距离的点密度相同，因此曲线对称。增大 σ 时，同样的偏离被更大的分母缩小，曲线变宽；前面的归一化系数随 σ 增大而降低，使总面积仍保持 1。这里 π 是圆周率，与 Bernoulli 参数 π 的用法不同。</p>
 <p>教学示例 μ=0、σ=1 时，x=0 处指数为 0，e<sup>0</sup>=1，所以 p(0)=1/√(2π)≈0.398942。它是<strong>曲线高度</strong>，不是“X=0 的概率约为 40%”。若要求 −1≤X≤1 的概率，应积分对应面积，不能只代入中心点。</p>
-<figure><a href="../../assets/notes/01/figure-10.svg" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-10.svg" alt="自绘两条中心为0的高斯密度曲线，标准差0.5的橙色曲线更窄更高，标准差1的青色曲线更宽更低，后者负1到1之间区域被着色。" decoding="async" loading="lazy"></a><figcaption>教学示意图：根据课件密度公式绘制，均值均设为 0，标准差分别为 1 与 0.5。横轴 Value（取值），纵轴 Density（密度）；先比较中心位置相同，再比较宽度与峰高。阴影仅表示 σ=1 曲线在 [−1,1] 的区间概率面积；不是两条曲线间的面积。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-10.svg" title="查看原尺寸配图" class="image-link"><img width="760" height="370" src="../../assets/notes/01/figure-10.svg" alt="自绘两条中心为0的高斯密度曲线，标准差0.5的橙色曲线更窄更高，标准差1的青色曲线更宽更低，后者负1到1之间区域被着色。" decoding="async" loading="lazy"></a><figcaption>教学示意图：根据课件密度公式绘制，均值均设为 0，标准差分别为 1 与 0.5。横轴 Value（取值），纵轴 Density（密度）；先比较中心位置相同，再比较宽度与峰高。阴影仅表示 σ=1 曲线在 [−1,1] 的区间概率面积；不是两条曲线间的面积。</figcaption></figure>
 <p class="note callout">示例顶部原本应承接高斯示例的图片，但源 PDF 只保留缺图提示。因此上图是依据公式制作的教学图，原图的参数、图例和形状无法核实。</p>
 
 </section>
@@ -1106,7 +1106,7 @@ plt.show()</code></pre>
 <tr><td>13 · Nov 24</td><td>VLM（视觉语言模型）</td><td>项目展示；周五项目截止，与第 5 页 Week 14 不同</td></tr>
 </tbody></table></div>
 <p>这里仅整理后续主题的先后关系：先监督学习，再深度学习，接着无监督方法与更高级的深度模型。上述后续算法未因列入此表而算作 Week1 的已讲知识。进度表标题为 2026A，但列头保留“Lecture Topic (2025)”，参考书缩写还出现 MR/MG 不一致，均保留为版本核对事项。完整阅读页码可从下列原图查看。</p>
-<figure><a href="../../assets/notes/01/figure-11.png" title="查看原尺寸配图" class="image-link"><img src="../../assets/notes/01/figure-11.png" alt="2026A课程进度表原页，包含主题、参考阅读章节和作业安排" decoding="async" loading="lazy"></a><figcaption>查看 Reference（参考阅读）列可找到教材页/章；它是后续阅读索引，不是要求在本周笔记中提前讲完这些章节。</figcaption></figure>
+<figure><a href="../../assets/notes/01/figure-11.png" title="查看原尺寸配图" class="image-link"><img width="1600" height="1200" src="../../assets/notes/01/figure-11.png" alt="2026A课程进度表原页，包含主题、参考阅读章节和作业安排" decoding="async" loading="lazy"></a><figcaption>查看 Reference（参考阅读）列可找到教材页/章；它是后续阅读索引，不是要求在本周笔记中提前讲完这些章节。</figcaption></figure>
 
 </section>
 

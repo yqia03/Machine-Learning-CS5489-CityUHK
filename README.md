@@ -38,3 +38,9 @@ python3 scripts/stage_pages.py /path/to/empty/site-directory
 ```
 
 推送到 `main` 后，GitHub Actions 将已构建的页面和可预览的课堂资料部署到 GitHub Pages。
+
+## 学习平台与维护
+
+[课程总览](https://yqia03.github.io/CityUHK-MScAI-Coursework/zh.html) · [共享模板仓库](https://github.com/yqia03/CityUHK-MScAI-Coursework)
+
+正文以 `content/` 为准。共享样式与导航在同步时更新。发布前重新生成 `docs/`，再核对作业、资料白名单与英文及手写速查表。公共模板与课程元数据的同步方法见总览仓库的 `platform/README.md`。

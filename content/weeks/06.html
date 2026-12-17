@@ -34,7 +34,7 @@
 
 <div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>a</mi></munder><munder><mo>∑</mo><mi>b</mi></munder><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo><mspace width="0.167em"></mspace><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>−</mo><mi>a</mi><mo>,</mo><mi>m</mi><mo>−</mo><mi>b</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></div>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="原图出自 Lecture6a.html 单元 33。左为输入，中为显示在黑底上的均值核，右图笔画边界变模糊；右图是 full 输出，坐标范围也变大。"><img src="../../assets/notes/06/mean-digit.png" alt="原图出自 Lecture6a.html 单元 33。左为输入，中为显示在黑底上的均值核，右图笔画边界变模糊；右图是 full 输出，坐标范围也变大。" loading="lazy"></div><figcaption>左为输入，中为显示在黑底上的均值核，右图笔画边界变模糊；右图是 full 输出，坐标范围也变大。（窄屏可横向滑动。）</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="原图出自 Lecture6a.html 单元 33。左为输入，中为显示在黑底上的均值核，右图笔画边界变模糊；右图是 full 输出，坐标范围也变大。"><img width="1086" height="421" src="../../assets/notes/06/mean-digit.png" alt="原图出自 Lecture6a.html 单元 33。左为输入，中为显示在黑底上的均值核，右图笔画边界变模糊；右图是 full 输出，坐标范围也变大。" loading="lazy"></div><figcaption>左为输入，中为显示在黑底上的均值核，右图笔画边界变模糊；右图是 full 输出，坐标范围也变大。（窄屏可横向滑动。）</figcaption></figure>
 
 <p class="memory-cue">固定一个输出位置，对齐、逐项乘、求和，再移动窗口。</p>
 
@@ -50,7 +50,7 @@
 
 <div class="worked-example"><p class="callout-title">推演与示范</p><p>教学示例：输入 [3,6,9] 取三点均值，full 各点依次是 1、3、6、5、3；same 取中间 [3,6,5]；valid 只有 [6]。same 的右端为 (6+9+0)/3=5，边上加入的零可能产生原图没有的变化，也可让模型察觉边界位置。</p></div>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="原图出自 Lecture6a.html 单元 30。沿纵向比较同一长度 30 的信号，第三行保留 30 个输出，末行只剩完全重叠的 28 个。"><img src="../../assets/notes/06/boundaries.png" alt="原图出自 Lecture6a.html 单元 30。沿纵向比较同一长度 30 的信号，第三行保留 30 个输出，末行只剩完全重叠的 28 个。" loading="lazy"></div><figcaption>沿纵向比较同一长度 30 的信号，第三行保留 30 个输出，末行只剩完全重叠的 28 个。（窄屏可横向滑动。）</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="原图出自 Lecture6a.html 单元 30。沿纵向比较同一长度 30 的信号，第三行保留 30 个输出，末行只剩完全重叠的 28 个。"><img width="1580" height="976" src="../../assets/notes/06/boundaries.png" alt="原图出自 Lecture6a.html 单元 30。沿纵向比较同一长度 30 的信号，第三行保留 30 个输出，末行只剩完全重叠的 28 个。" loading="lazy"></div><figcaption>沿纵向比较同一长度 30 的信号，第三行保留 30 个输出，末行只剩完全重叠的 28 个。（窄屏可横向滑动。）</figcaption></figure>
 
 <p class="memory-cue">先决定哪些窗口中心允许出现，再数输出。</p>
 
@@ -72,7 +72,7 @@
 
 <div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>a</mi><mo>,</mo><mi>u</mi></mrow></munder><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo><msup><mi>e</mi><mrow><mi>−</mi><mi>i</mi><mi>ω</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>+</mo><mi>u</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>=</mo><mi>X</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo><mi>W</mi><mo stretchy="false" form="prefix">(</mo><mi>ω</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></div>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="原图出自 Lecture6a.html 单元 38。按上、中、下三排读输入、核、输出，右列原信号有多个峰，滤后高频峰减弱；左列输出变得平滑。"><img src="../../assets/notes/06/spectrum.png" alt="原图出自 Lecture6a.html 单元 38。按上、中、下三排读输入、核、输出，右列原信号有多个峰，滤后高频峰减弱；左列输出变得平滑。" loading="lazy"></div><figcaption>按上、中、下三排读输入、核、输出，右列原信号有多个峰，滤后高频峰减弱；左列输出变得平滑。（窄屏可横向滑动。）</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="原图出自 Lecture6a.html 单元 38。按上、中、下三排读输入、核、输出，右列原信号有多个峰，滤后高频峰减弱；左列输出变得平滑。"><img width="1588" height="776" src="../../assets/notes/06/spectrum.png" alt="原图出自 Lecture6a.html 单元 38。按上、中、下三排读输入、核、输出，右列原信号有多个峰，滤后高频峰减弱；左列输出变得平滑。" loading="lazy"></div><figcaption>按上、中、下三排读输入、核、输出，右列原信号有多个峰，滤后高频峰减弱；左列输出变得平滑。（窄屏可横向滑动。）</figcaption></figure>
 
 <p class="memory-cue">看输入、核与输出的同一频率，三者的关系由乘法给出。</p>
 
@@ -106,7 +106,7 @@
 
 <div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">(</mo><msub><mi>T</mi><mi>d</mi></msub><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>*</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><munder><mo>∑</mo><mi>a</mi></munder><mi>x</mi><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo><mi>w</mi><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>*</mo><mi>w</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mi>d</mi><mo stretchy="false" form="postfix">)</mo></mrow></semantics></math></div>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="原图出自 Lecture6a.html 单元 48。比较两行左栏中间的 5，再看最右响应图；最强响应随 5 向右移动，中栏模板相同。"><img src="../../assets/notes/06/shift.png" alt="原图出自 Lecture6a.html 单元 48。比较两行左栏中间的 5，再看最右响应图；最强响应随 5 向右移动，中栏模板相同。" loading="lazy"></div><figcaption>比较两行左栏中间的 5，再看最右响应图；最强响应随 5 向右移动，中栏模板相同。（窄屏可横向滑动。）</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="原图出自 Lecture6a.html 单元 48。比较两行左栏中间的 5，再看最右响应图；最强响应随 5 向右移动，中栏模板相同。"><img width="1334" height="743" src="../../assets/notes/06/shift.png" alt="原图出自 Lecture6a.html 单元 48。比较两行左栏中间的 5，再看最右响应图；最强响应随 5 向右移动，中栏模板相同。" loading="lazy"></div><figcaption>比较两行左栏中间的 5，再看最右响应图；最强响应随 5 向右移动，中栏模板相同。（窄屏可横向滑动。）</figcaption></figure>
 
 <p class="memory-cue">识别器共享，位置仍记在输出图上。</p>
 
@@ -187,7 +187,7 @@ h = torch.relu(conv1(x))           # 每张图得 10×14×14
 h = torch.flatten(h, start_dim=1)  # 保留批次轴
 logits = fc2(torch.relu(fc1(h)))   # 一个样本对应十个分数</code></pre>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="Lecture6a.html 单元 78 原图。横向每个小方格是一枚首层 5×5 核，浅深表示相对系数；这些局部对比可对笔画方向产生不同响应。"><img src="../../assets/notes/06/stroke.png" alt="Lecture6a.html 单元 78 原图。横向每个小方格是一枚首层 5×5 核，浅深表示相对系数；这些局部对比可对笔画方向产生不同响应。" loading="lazy"></div><figcaption>横向每个小方格是一枚首层 5×5 核，浅深表示相对系数；这些局部对比可对笔画方向产生不同响应。（窄屏可横向滑动。）</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="Lecture6a.html 单元 78 原图。横向每个小方格是一枚首层 5×5 核，浅深表示相对系数；这些局部对比可对笔画方向产生不同响应。"><img width="1031" height="124" src="../../assets/notes/06/stroke.png" alt="Lecture6a.html 单元 78 原图。横向每个小方格是一枚首层 5×5 核，浅深表示相对系数；这些局部对比可对笔画方向产生不同响应。" loading="lazy"></div><figcaption>横向每个小方格是一枚首层 5×5 核，浅深表示相对系数；这些局部对比可对笔画方向产生不同响应。（窄屏可横向滑动。）</figcaption></figure>
 
 <p>逐次记录的浅层和深层测试准确率分别为 94.22% 和 95.97%。该次实验还改了通道数和参数量，不能从两个百分数单独推出“只要加深就能提升”。6b 结尾的汇总表对应另一组数字，且深层架构文字与代码的 40 通道、5×5 核不一致，要按所用版本核算。</p>
 
@@ -239,7 +239,7 @@ loss = criterion(logits, labels) + penalty</code></pre>
 
 <div class="worked-example"><p class="callout-title">推演与示范</p><p>教学示例：验证损失依次 0.50、0.34、0.36、0.38，耐心值 2。第 2 轮保存，第 3、4 轮各记一次未改善，第 4 轮停止并取回第 2 轮。若只保留停止前一轮，会交付第 3 轮，已偏离选择规则。</p></div>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="Lecture6b.html 单元 27 原图。横轴为轮次，看红色实线训练损失继续贴近零，红色虚线验证损失触底后回升；蓝线在右轴表示准确率。"><img src="../../assets/notes/06/overfit.png" alt="Lecture6b.html 单元 27 原图。横轴为轮次，看红色实线训练损失继续贴近零，红色虚线验证损失触底后回升；蓝线在右轴表示准确率。" loading="lazy"></div><figcaption>横轴为轮次，看红色实线训练损失继续贴近零，红色虚线验证损失触底后回升；蓝线在右轴表示准确率。（窄屏可横向滑动。）</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="Lecture6b.html 单元 27 原图。横轴为轮次，看红色实线训练损失继续贴近零，红色虚线验证损失触底后回升；蓝线在右轴表示准确率。"><img width="1254" height="870" src="../../assets/notes/06/overfit.png" alt="Lecture6b.html 单元 27 原图。横轴为轮次，看红色实线训练损失继续贴近零，红色虚线验证损失触底后回升；蓝线在右轴表示准确率。" loading="lazy"></div><figcaption>横轴为轮次，看红色实线训练损失继续贴近零，红色虚线验证损失触底后回升；蓝线在右轴表示准确率。（窄屏可横向滑动。）</figcaption></figure>
 
 <p>课件文字用验证损失最低点讲早停，代码比较验证准确率。其保存位置还会在尚未触发停止的普通轮次覆写文件，未保证返回最佳轮。本节示例按“仅刷新最佳时保存”操作。准确率只看赢家类别，交叉熵还看分数；两种指标选中的轮次可以不同。</p>
 
@@ -298,7 +298,7 @@ loss = criterion(logits, labels) + penalty</code></pre>
 
 <div class="worked-example"><p class="callout-title">推演与示范</p><p>课件的灰度图缩放至 [0,1]。示例 加入零均值高斯噪声，代码把标准正态随机数乘 √0.05，故截断前噪声方差为 0.05。之后把结果夹回 [0,1]。教学示例：像素 0.95 加 0.12 得 1.07，夹到 1；截断后实际扰动只有 0.05，所以最终噪声不再处处保持原方差。</p></div>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="原图出自 Lecture6b.html 单元 63，可观察到笔画和背景同时带有颗粒。代码从不同样本逐一取增强图，因此这些格子并非同一张数字的九个独立版本。"><img src="../../assets/notes/06/noise.png" alt="原图出自 Lecture6b.html 单元 63，可观察到笔画和背景同时带有颗粒。代码从不同样本逐一取增强图，因此这些格子并非同一张数字的九个独立版本。" loading="lazy"></div><figcaption>代码从不同样本逐一取增强图，因此这些格子并非同一张数字的九个独立版本。（窄屏可横向滑动。）</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="原图出自 Lecture6b.html 单元 63，可观察到笔画和背景同时带有颗粒。代码从不同样本逐一取增强图，因此这些格子并非同一张数字的九个独立版本。"><img width="1280" height="589" src="../../assets/notes/06/noise.png" alt="原图出自 Lecture6b.html 单元 63，可观察到笔画和背景同时带有颗粒。代码从不同样本逐一取增强图，因此这些格子并非同一张数字的九个独立版本。" loading="lazy"></div><figcaption>代码从不同样本逐一取增强图，因此这些格子并非同一张数字的九个独立版本。（窄屏可横向滑动。）</figcaption></figure>
 
 <p class="memory-cue">变换图像时要能保留标签，验证样本则保持固定。</p>
 
@@ -350,7 +350,7 @@ loss = criterion(logits, labels) + penalty</code></pre>
 
 <div class="worked-example"><p class="callout-title">推演与示范</p><p>原图共 48×116=5568 个候选。将图块从末轴是通道的格式换为 NCHW，每 512 个窗口分批预测。按验证表现选择的未增强 CNN 标出 16 个正窗口。相邻窗可重复包含同一张脸，小徽章也可能触发响应；没有逐人标注就不能用 16 推出整图检测率。</p></div>
 
-<figure><div class="figure-scroll" tabindex="0" aria-label="Tutorial6_completed.ipynb 单元 59 的已保存输出。看上图候选网格与下图叠加标记，多个窗口的响应可落在同一片区域，另有徽章等干扰。"><img src="../../assets/notes/06/windows.png" alt="Tutorial6_completed.ipynb 单元 59 的已保存输出。看上图候选网格与下图叠加标记，多个窗口的响应可落在同一片区域，另有徽章等干扰。" loading="lazy"></div><figcaption>示例 的已保存输出。看上图候选网格与下图叠加标记，多个窗口的响应可落在同一片区域，另有徽章等干扰。（窄屏可横向滑动。）</figcaption></figure>
+<figure><div class="figure-scroll" tabindex="0" aria-label="Tutorial6_completed.ipynb 单元 59 的已保存输出。看上图候选网格与下图叠加标记，多个窗口的响应可落在同一片区域，另有徽章等干扰。"><img width="754" height="748" src="../../assets/notes/06/windows.png" alt="Tutorial6_completed.ipynb 单元 59 的已保存输出。看上图候选网格与下图叠加标记，多个窗口的响应可落在同一片区域，另有徽章等干扰。" loading="lazy"></div><figcaption>示例 的已保存输出。看上图候选网格与下图叠加标记，多个窗口的响应可落在同一片区域，另有徽章等干扰。（窄屏可横向滑动。）</figcaption></figure>
 
 <p>固定窗口有固定尺度；脸若远大于 19 像素，窗口只看局部，若远小于 19 像素，背景可能占主导。减小滑窗步幅只能增加位置密度，不能扩大单窗实际视野。</p>
 

@@ -103,7 +103,7 @@
 
 <div class="worked-example"><p>教学示例：三个位置的键分数都为 0，标量值是 2、4、100。第二个位置遮掉未来第三格后，Softmax 权重是 (½,½,0)，输出 3；不遮会输出 106/3，第三格答案泄露。当前位置允许看自身，因为第 i 格的目标是第 i+1 个词。讲义拿 (batch=1, heads=2, length=5, dim=10) 的张量与 PyTorch SDPA 对照，带、不带因果遮罩两种手写版本均输出 allclose=True。</p></div>
 
-<figure><div class="figure-scroll" style="--figure-min-width: 520px" tabindex="0" aria-label="下三角因果遮罩示意"><img style="width:100%" src="../../assets/notes/11/causal.svg" alt="下三角因果遮罩示意"></div><figcaption>图中用 tril(0) 生成遮罩。沿第三行横看，machine 能读前两格与自己，不能读 learning；右侧遮罩对应 Softmax 前设为负无穷。（窄屏可横向查看。）</figcaption></figure>
+<figure><div class="figure-scroll" style="--figure-min-width: 520px" tabindex="0" aria-label="下三角因果遮罩示意"><img width="590" height="298" style="width:100%" src="../../assets/notes/11/causal.svg" alt="下三角因果遮罩示意"></div><figcaption>图中用 tril(0) 生成遮罩。沿第三行横看，machine 能读前两格与自己，不能读 learning；右侧遮罩对应 Softmax 前设为负无穷。（窄屏可横向查看。）</figcaption></figure>
 
 <details class="prerequisite"><summary>基础补充 · Softmax</summary><p>将一行分数先取指数，再除以该行指数总和。两个相同分数分到相同权重；负无穷取指数为零，故能在归一化前遮住未来。</p></details>
 
@@ -413,7 +413,7 @@
 
 <div class="math-display"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>K</mi><mrow><mn>1</mn><mo>:</mo><mi>S</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>K</mi><mrow><mn>1</mn><mo>:</mo><mi>S</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>;</mo><msub><mi>k</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>V</mi><mrow><mn>1</mn><mo>:</mo><mi>S</mi></mrow></msub><mo>=</mo><mo stretchy="false" form="prefix">[</mo><msub><mi>V</mi><mrow><mn>1</mn><mo>:</mo><mi>S</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>;</mo><msub><mi>v</mi><mi>S</mi></msub><mo stretchy="false" form="postfix">]</mo><mo>,</mo><mspace width="1.0em"></mspace><msub><mi>h</mi><mi>S</mi></msub><mo>=</mo><mrow><mi mathvariant="normal">s</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">f</mi><mi mathvariant="normal">t</mi><mi mathvariant="normal">m</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">x</mi></mrow><mspace width="-0.167em"></mspace><mrow><mo stretchy="true" form="prefix">(</mo><mfrac><mrow><msub><mi>q</mi><mi>S</mi></msub><msubsup><mi>K</mi><mrow><mn>1</mn><mo>:</mo><mi>S</mi></mrow><mi>⊤</mi></msubsup></mrow><msqrt><msub><mi>d</mi><mi>k</mi></msub></msqrt></mfrac><mo stretchy="true" form="postfix">)</mo></mrow><msub><mi>V</mi><mrow><mn>1</mn><mo>:</mo><mi>S</mi></mrow></msub></mrow></semantics></math></div>
 
-<figure><div class="figure-scroll" style="--figure-min-width: 520px" tabindex="0" aria-label="显示出来与存入键值缓存的时机"><img style="width:100%" src="../../assets/notes/11/cache.svg" alt="显示出来与存入键值缓存的时机"></div><figcaption>逐行比对输入、缓存和当次输出，上一行刚抽出的 A 直到下一行才进入缓存。（窄屏可横向查看。）</figcaption></figure>
+<figure><div class="figure-scroll" style="--figure-min-width: 520px" tabindex="0" aria-label="显示出来与存入键值缓存的时机"><img width="610" height="245" style="width:100%" src="../../assets/notes/11/cache.svg" alt="显示出来与存入键值缓存的时机"></div><figcaption>逐行比对输入、缓存和当次输出，上一行刚抽出的 A 直到下一行才进入缓存。（窄屏可横向查看。）</figcaption></figure>
 
 <p>过去位置的表示不能看未来，追加新词不会改写历史表示，因此同一模型、相同前缀和位置约定下可复用。过去的 Q 只用于产生过去输出，现在只需当前 Q。若有填充、滑窗、一次补多个新 token 或其他约束，仍需正确的遮罩和位置。</p>
 

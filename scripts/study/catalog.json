@@ -1,0 +1,268 @@
+{
+  "owner": "yqia03",
+  "hub": "CityUHK-MScAI-Coursework",
+  "courses": {
+    "cs5486": {
+      "slug": "Intelligent_Systems-learning-notes-and-files-CityUHK-cs5486",
+      "short": "智能系统",
+      "shortEn": "Systems"
+    },
+    "cs5489": {
+      "adapter": "python",
+      "story": true,
+      "zh": "机器学习",
+      "en": "Machine Learning",
+      "short": "机器学习",
+      "shortEn": "ML",
+      "intro": "从划分数据和评价预测开始，手算分类、回归与神经网络，再走进生成模型与图文匹配。",
+      "kind": "独立练习 · Python",
+      "kindEn": "Independent exercise",
+      "feature": "逐词准确率为什么会误导？",
+      "featureEn": "Why token accuracy can mislead",
+      "target": "@/tree/main/Project/ner-span-evaluation",
+      "materials": "materials/",
+      "refs": "references/",
+      "unit": "讲",
+      "slug": "Machine_Learning-learning-notes-and-files-CityUHK-cs5489",
+      "zhTopics": "分类、神经网络、命名实体识别",
+      "zhCaption": "Python 示例漏掉了人名中的一个词。9 个词中有 8 个标注正确，但按完整实体计算的 F1 只有 0.50。",
+      "enTopics": "Classification, neural networks, named entity recognition",
+      "enCaption": "A Python example misses one word in a name. Eight of nine token labels are correct, yet the entity F1 score drops to 0.50.",
+      "lessons": [
+        {
+          "no": "01",
+          "url": "weeks/01/",
+          "title": "机器学习、Python 与概率基础",
+          "en": "Machine Learning Foundations",
+          "summary": "从手写数字识别出发，学会定义任务、划分数据，并用 Python、NumPy 和概率描述模型。",
+          "material": "materials/#lecture-1"
+        },
+        {
+          "no": "02",
+          "url": "weeks/02/",
+          "title": "贝叶斯分类与文本分类",
+          "en": "Bayesian Classification",
+          "summary": "从鸢尾花测量值和邮件词频估计类条件分布，再用后验概率做出分类决策。",
+          "material": "materials/#lecture-2"
+        },
+        {
+          "no": "03",
+          "url": "weeks/03/",
+          "title": "逻辑回归、支持向量机与特征工程",
+          "en": "Discriminative Classification",
+          "summary": "比较逻辑回归和最大间隔分类器，理解核函数、特征尺度和类别权重怎样改变决策边界。",
+          "material": "materials/#lecture-3"
+        },
+        {
+          "no": "04",
+          "url": "weeks/04/",
+          "title": "回归、正则化与集成学习",
+          "en": "Regression and Ensemble Learning",
+          "summary": "从房价拟合到共享单车需求预测，比较回归模型，并分析跨年测试误差。",
+          "material": "materials/#lecture-4"
+        },
+        {
+          "no": "05",
+          "url": "weeks/05/",
+          "title": "神经网络与反向传播",
+          "en": "Neural Networks and Backpropagation",
+          "summary": "手算感知机与多层网络的更新，再把图像块分类器用于滑窗人脸检测。",
+          "material": "materials/#lecture-5"
+        },
+        {
+          "no": "06",
+          "url": "weeks/06/",
+          "title": "卷积神经网络与正则化",
+          "en": "Convolutional Neural Networks",
+          "summary": "怎样把同一个滤波器用于图像的每个位置，并让分类器在新图上也能工作？",
+          "material": "materials/#lecture-6"
+        },
+        {
+          "no": "07",
+          "url": "weeks/07/",
+          "title": "训练深层网络与迁移学习",
+          "en": "Deep Learning",
+          "summary": "跟踪一次梯度更新，比较深层网络架构，再把预训练特征用于蛋糕分类。",
+          "material": "materials/#lecture-7"
+        },
+        {
+          "no": "08",
+          "url": "weeks/08/",
+          "title": "降维与流形学习",
+          "en": "Dimensionality Reduction",
+          "summary": "将样本压缩成少数坐标时，方差、类别分离和邻居关系各自保住了什么？",
+          "material": "materials/#lecture-8"
+        },
+        {
+          "no": "09",
+          "url": "weeks/09/",
+          "title": "聚类与图像分割",
+          "en": "Clustering",
+          "summary": "同一组像素按中心、密度峰或图的连通性分组，为什么会得到不同的区域？",
+          "material": "materials/#lecture-9"
+        },
+        {
+          "no": "10",
+          "url": "weeks/10/",
+          "title": "自编码器与深度生成模型",
+          "en": "Deep Generative Models",
+          "summary": "从重建一个数字开始，比较 VAE、GAN 和扩散模型生成新图像的过程。",
+          "material": "materials/#lecture-10"
+        },
+        {
+          "no": "11",
+          "url": "weeks/11/",
+          "title": "大语言模型的训练与推理",
+          "en": "Large Language Models",
+          "summary": "跟随一个词元经过预训练、偏好学习和解码，弄清何时更新参数、何时使用缓存。",
+          "material": "materials/#lecture-11"
+        },
+        {
+          "no": "12",
+          "url": "weeks/12/",
+          "title": "视觉语言模型与图文对齐",
+          "en": "Vision Language Models",
+          "summary": "用图文检索与十个视觉问答案例，检验模型如何配对、定位和使用图中证据。",
+          "material": "materials/#lecture-12"
+        }
+      ],
+      "original": "@/tree/main/Project/ner-span-evaluation",
+      "work": "assignments/",
+      "review": "#final-cheatsheet",
+      "groups": {
+        "work": [
+          [
+            "个人作业一",
+            "assignments/#assignment-1",
+            "Assignment 1"
+          ],
+          [
+            "个人作业二",
+            "assignments/#assignment-2",
+            "Assignment 2"
+          ],
+          [
+            "课程项目",
+            "assignments/#course-project",
+            "小组项目说明"
+          ],
+          [
+            "命名实体边界评价",
+            "@/tree/main/Project/ner-span-evaluation",
+            "独立 Python 练习"
+          ],
+          [
+            "课堂练习与实操",
+            "materials/#tutorials",
+            "Tutorials"
+          ]
+        ],
+        "materials": [
+          [
+            "课堂资料",
+            "materials/",
+            "课件、Notebook 与数据"
+          ],
+          [
+            "主成分投影",
+            "weeks/08/#orthogonal-projection",
+            "第 08 讲 · PCA"
+          ]
+        ],
+        "review": [
+          [
+            "英文彩色版",
+            "files/exams/finals/CS5489-final-cheatsheet-en.pdf",
+            "PDF"
+          ],
+          [
+            "英文 LaTeX 源文件",
+            "files/exams/finals/CS5489-final-cheatsheet-en.tex",
+            "TEX"
+          ],
+          [
+            "手写扫描版",
+            "files/exams/finals/CS5489-final-cheatsheet-handwritten.pdf",
+            "PDF"
+          ],
+          [
+            "考试与复习资料",
+            "materials/#exams",
+            "讲义与资料"
+          ]
+        ]
+      },
+      "guides": {
+        "assignments": [
+          {
+            "label": "Assignment 1",
+            "title": "短信分类",
+            "summary": "比较普通短信、垃圾广告和钓鱼短信三个类别的召回率。",
+            "target": "#assignment-1",
+            "status": "个人作业 · 题面与复现模板"
+          },
+          {
+            "label": "Assignment 2",
+            "title": "深度神经网络优化",
+            "summary": "从损失函数反推参数如何更新，再比较优化方法。",
+            "target": "#assignment-2",
+            "status": "个人作业 · 实验要求与材料"
+          },
+          {
+            "label": "Course project",
+            "title": "从选题到展示",
+            "summary": "查看小组项目的任务要求和英文新闻实体识别示例。",
+            "target": "#course-project",
+            "status": "小组项目 · 方法与示例"
+          }
+        ]
+      },
+      "pages": [
+        "assignments/"
+      ],
+      "library": [
+        [
+          "分讲资料",
+          "materials/#lecture-1"
+        ],
+        [
+          "教程与练习",
+          "materials/#tutorials"
+        ],
+        [
+          "考试资料",
+          "materials/#exams"
+        ]
+      ],
+      "workTabs": [
+        [
+          "作业列表",
+          "assignments/"
+        ],
+        [
+          "课程项目",
+          "assignments/#course-project"
+        ],
+        [
+          "实操与练习",
+          "materials/#tutorials"
+        ]
+      ]
+    },
+    "cs5494": {
+      "slug": "Topics-in-Generative-AI-learning-notes-and-files-CityUHK-cs5494",
+      "short": "生成式 AI",
+      "shortEn": "GenAI"
+    },
+    "cs5495": {
+      "slug": "Explainable_AI-learning-notes-and-files-CityUHK-cs5495",
+      "short": "可解释 AI",
+      "shortEn": "XAI"
+    },
+    "cs6480": {
+      "slug": "AI-Oracles-for-Multiagent-Eco-Systems-cs6480-learning-notes",
+      "short": "多智能体",
+      "shortEn": "Multiagent AI"
+    }
+  }
+}
