@@ -6,7 +6,7 @@
 <section id="assignment-1">
   <h2>Assignment 1 · SMS Classification</h2>
   <p>给定一条英文短信，预测它属于普通短信（0）、垃圾广告（1）还是短信钓鱼（2）。原始训练文件有 2,985 条短信，其中普通短信就有 2,454 条。只预测普通短信也能获得很高的训练集准确率，却会漏掉另外两类。题目因此采用 <strong>balanced accuracy</strong>，即分别计算三个类别的召回率，再取算术平均。<a href="https://canvas.cityu.edu.hk/courses/70596/assignments/325672">A1 课程原题（需登录）</a></p>
-  <p><strong>可下载：</strong><a href="https://github.com/yqia03/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/blob/main/Assignment/01-sms/Assignment1-Doc.ipynb">A1 题面与实验记录模板</a> · <a href="https://github.com/yqia03/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/blob/main/Assignment/01-sms/Assignment1-Final.ipynb">A1 复现模板</a></p>
+  <p><strong>可下载：</strong><a href="https://github.com/yqia03/Machine-Learning-CS5489-CityUHK/blob/main/Assignment/01/assignment-01-guide.ipynb">A1 题面与实验记录模板</a> · <a href="https://github.com/yqia03/Machine-Learning-CS5489-CityUHK/blob/main/Assignment/01/assignment-01-starter.ipynb">A1 复现模板</a></p>
   <h3>从短信到预测</h3>
   <ol>
     <li><strong>读入数据。</strong>训练文件同时含短信及标签。另一份文本含 2,986 条短信；划分表按 <code>Id</code> 和 <code>Usage</code> 标出 1,493 条验证样本和 1,493 条测试样本。保留原始行号，把一条短信的预测对应回同一个 ID。</li>
@@ -22,7 +22,7 @@
 <section id="assignment-2">
   <h2>Assignment 2 · Optimization of Deep Neural Network</h2>
   <p>这次个人作业把“一个梯度是怎样算出来的”和“拿到梯度以后怎样更新参数”分成两个实验。Canvas 作业入口满分 20 分，原题内部按 40 分与 60 分划分两部分。<a href="https://canvas.cityu.edu.hk/courses/70596/assignments/325680">A2 课程原题（需登录）</a></p>
-  <p><strong>可下载：</strong><a href="https://github.com/yqia03/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/blob/main/Assignment/02-optimization/Assignment2.ipynb">A2 作业题面与 Notebook</a> · <a href="../files/assignments/02-optimization/Section1_MLP_Primer.pdf">反向传播讲义 PDF</a> · <a href="https://github.com/yqia03/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/blob/main/Assignment/02-optimization/winequality-red.csv">葡萄酒数据</a> · <a href="https://github.com/yqia03/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/blob/main/Assignment/02-optimization/requirements.txt">运行依赖</a></p>
+  <p><strong>可下载：</strong><a href="https://github.com/yqia03/Machine-Learning-CS5489-CityUHK/blob/main/Assignment/02/assignment-02-starter.ipynb">A2 作业题面与 Notebook</a> · <a href="../files/assignments/02-optimization/Section1_MLP_Primer.pdf">反向传播讲义 PDF</a> · <a href="https://github.com/yqia03/Machine-Learning-CS5489-CityUHK/blob/main/Assignment/02/winequality-red.csv">葡萄酒数据</a> · <a href="https://github.com/yqia03/Machine-Learning-CS5489-CityUHK/blob/main/Assignment/02/requirements.txt">运行依赖</a></p>
   <h3>第一部分 · 从损失反推每一层的更新（40 分）</h3>
   <p>在 NumPy 多层感知机中补全七处反向传播代码。跟随一个批次从交叉熵走回线性输出层、带 Leaky ReLU 的隐藏层和带可学习参数的自定义激活层。检查权重梯度的形状是否与权重一致，再在红葡萄酒数据上训练。标签由质量评分生成，低于 6 为 0，达到 6 为 1。比较手写网络与 scikit-learn 的 <code>MLPClassifier</code> 的训练及测试准确率。<a href="../weeks/05/">第 5 周 · MLP 与反向传播</a></p>
   <h3>第二部分 · 看优化器怎样移动（60 分）</h3>
@@ -65,5 +65,5 @@
   <h2>本组选题示例 · 英文新闻中的实体识别</h2>
   <p>本组选择课程给出的 NER 方向。以 CoNLL-2003 英文新闻为例，模型需要在原句中找出人名、地点、机构和其他命名实体。小组用五类方法做比较，从简单标签或词表基线、特征工程 CRF、BiLSTM-CRF、微调 BERT，到提示式语言模型抽取。这个次序是小组的实验设计。</p>
   <p>怎样判断一次预测正确？假设标注中的机构是“North Bay University”，模型只识别出“Bay University”，即使类型猜中也没有命中完整实体。按实体边界和类别同时匹配来计算 precision、recall 和 F1，就能区分“多数词都标对了”和“把完整名字认出来了”。当不同模型只能在部分语料上比较时，要用同一批句子计算指标。<a href="https://aclanthology.org/W03-0419/">任务背景与评价方法</a></p>
-  <p><a href="https://github.com/yqia03/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/tree/main/Project/ner-span-evaluation">查看 NER 实体边界评估演示和测试</a>。这是一个使用虚构文本的独立示例，不是小组的代码、数据或提交报告。</p>
+  <p><a href="https://github.com/yqia03/Machine-Learning-CS5489-CityUHK/tree/main/Project/ner-span-evaluation">查看 NER 实体边界评估演示和测试</a>。这是一个使用虚构文本的独立示例，不是小组的代码、数据或提交报告。</p>
 </section>

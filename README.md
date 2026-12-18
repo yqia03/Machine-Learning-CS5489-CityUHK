@@ -1,46 +1,55 @@
-# CS5489 机器学习手册
+# CS5489 · Machine Learning
 
-[在线阅读](https://yqia03.github.io/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/) · [作业与项目](https://yqia03.github.io/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/assignments/) · [课堂资料索引](https://yqia03.github.io/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/materials/)
+**机器学习**　·　City University of Hong Kong　·　MSc Artificial Intelligence
 
-City University of Hong Kong · CS5489 Machine Learning。十二讲的中文学习笔记保留英文术语、推导、图表、算例和资料定位。网页支持全站搜索、深浅主题和本机阅读进度。
+**[Read online · 在线学习](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/)**　·　[Final PDF · 英文速查](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/files/exams/finals/CS5489-final-cheatsheet-en.pdf)　·　[LaTeX · 源文件](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/files/exams/finals/CS5489-final-cheatsheet-en.tex)
 
-**Final Cheat Sheet · 期末速查**　[英文彩色版 PDF](https://yqia03.github.io/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/files/exams/finals/CS5489-final-cheatsheet-en.pdf) · [英文 LaTeX 源文件](https://yqia03.github.io/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/files/exams/finals/CS5489-final-cheatsheet-en.tex) · [手写扫描版 PDF](https://yqia03.github.io/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/files/exams/finals/CS5489-final-cheatsheet-handwritten.pdf)
+Study 12 lectures with Chinese explanations, English terminology, derivations and Python notebooks. Download the matching data folder before running a tutorial.
 
-| 讲次 | 笔记主题 | 课程资料 |
+十二讲中文笔记保留英语术语，包含公式推导、算例和 Python Notebook。运行练习前一起下载配套数据。
+
+[Handwritten PDF · 手写版](Review/Final/final-cheatsheet-handwritten.pdf) · [Exam topics · 复习考点](Review/Final/final-review-topics.md) · [Notebook data · 配套数据](Tutorials/)
+
+## Find a resource · 快速查找
+
+| Folder · 目录 | Contents · 内容 |
+| --- | --- |
+| [Lecture · 讲次与课件](Lecture/) | 12 lectures and slide files · 十二讲与课件 |
+| [Tutorials · 练习与实验](Tutorials/) | Nine notebooks with data · 九份 Notebook 与数据 |
+| [Assignment · 作业与题面](Assignment/) | SMS and optimization starters · 短信分类与优化模板 |
+| [Project · 项目与案例](Project/) | Rubric links and NER practice · 评分要求与实体识别练习 |
+| [Review · 复习与自测](Review/) | Past papers, handout and LaTeX · 历年题与速查 |
+| [References · 资料与出处](References/) | Source notes and data access · 材料来源与数据获取 |
+
+## Lectures · 逐讲阅读
+
+| No. | Online notes · 在线笔记 | Files · 资料 |
 | --- | --- | --- |
-| 01 | 机器学习、Python 与概率 | [Lecture 01](materials/lecture-01/) |
-| 02 | 贝叶斯分类与文本分类 | [Lecture 02](materials/lecture-02/) |
-| 03 | 逻辑回归、支持向量机与特征工程 | [Lecture 03](materials/lecture-03/) |
-| 04 | 回归、正则化与集成学习 | [Lecture 04](materials/lecture-04/) |
-| 05 | 神经网络与反向传播 | [Lecture 05](materials/lecture-05/) |
-| 06 | 卷积神经网络与正则化 | [Lecture 06](materials/lecture-06/) |
-| 07 | 训练深层网络与迁移学习 | [Lecture 07](materials/lecture-07/) |
-| 08 | 降维与流形学习 | [Lecture 08](materials/lecture-08/) |
-| 09 | 聚类与图像分割 | [Lecture 09](materials/lecture-09/) |
-| 10 | 自编码器与深度生成模型 | [Lecture 10](materials/lecture-10/) |
-| 11 | 大语言模型的训练与推理 | [Lecture 11](materials/lecture-11/) |
-| 12 | 视觉语言模型与图文对齐 | [Lecture 12](materials/lecture-12/) |
+| 01 | [Machine Learning Foundations · 机器学习、Python 与概率基础](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/01/) | [Open · 打开](Lecture/01/) |
+| 02 | [Bayesian Classification · 贝叶斯分类与文本分类](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/02/) | [Open · 打开](Lecture/02/) |
+| 03 | [Discriminative Classification · 逻辑回归、支持向量机与特征工程](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/03/) | [Open · 打开](Lecture/03/) |
+| 04 | [Regression and Ensemble Learning · 回归、正则化与集成学习](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/04/) | [Open · 打开](Lecture/04/) |
+| 05 | [Neural Networks and Backpropagation · 神经网络与反向传播](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/05/) | [Open · 打开](Lecture/05/) |
+| 06 | [Convolutional Neural Networks · 卷积神经网络与正则化](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/06/) | [Open · 打开](Lecture/06/) |
+| 07 | [Deep Learning · 训练深层网络与迁移学习](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/07/) | [Open · 打开](Lecture/07/) |
+| 08 | [Dimensionality Reduction · 降维与流形学习](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/08/) | [Open · 打开](Lecture/08/) |
+| 09 | [Clustering · 聚类与图像分割](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/09/) | [Open · 打开](Lecture/09/) |
+| 10 | [Deep Generative Models · 自编码器与深度生成模型](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/10/) | [Open · 打开](Lecture/10/) |
+| 11 | [Large Language Models · 大语言模型的训练与推理](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/11/) | [Open · 打开](Lecture/11/) |
+| 12 | [Vision Language Models · 视觉语言模型与图文对齐](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/weeks/12/) | [Open · 打开](Lecture/12/) |
 
-- [Tutorials](Tutorials/) 按练习编号收录 Notebook 与配套数据。
-- [Assignment · 个人作业](Assignment/)收录空白模板、可公开的配套数据和阅读资料。[作业与项目](https://yqia03.github.io/Machine_Learning-learning-notes-and-files-CityUHK-cs5489/assignments/)按作业提供直接入口。含真实联系方式的原始短信和测试标签通过作业页面的 Canvas 链接获取。
-- [Project · 小组项目](Project/)汇总选题、评分表和交付要求。[NER 实体边界评估示例](Project/ner-span-evaluation/)用虚构文本演示逐词准确率与实体 F1 的差别，不含小组提交数据、代码或结果。
-- [考试资料](materials/exams/)收录历年试题与已有参考答案。课程当前通知和有访问限制的文件请登录 Canvas。
-- [资料许可与归属](THIRD_PARTY_NOTICES.md)列出界面代码及课堂资料的出处。
+## Practice · 互动与离线使用
 
-## 更新网页
+[Score entity spans · 手算实体边界 F1](https://yqia03.github.io/Machine-Learning-CS5489-CityUHK/visual/index.html)　·　[Download repository · 下载仓库 ZIP](https://github.com/yqia03/Machine-Learning-CS5489-CityUHK/archive/refs/heads/main.zip)
 
-源笔记在 `content/weeks/`，讲义与试卷在 `materials/`，其他资料分别在 `Tutorials/`、`Assignment/` 与 `Project/`，网站输出在 `docs/`。资料索引为 `materials/catalog.json`。既有网站预览链接保持不变。更新笔记或资料索引后运行：
+For local reading, serve the staged site under its project name. To work offline on notebooks, keep each numbered folder intact.
 
-```sh
-python3 -m pip install -r requirements-build.txt
-python3 scripts/build.py
-python3 scripts/stage_pages.py /path/to/empty/site-directory
-```
+本地预览须按仓库名挂载构建后的站点。离线练习时保留同一编号下的 Notebook、图像与数据目录。
 
-推送到 `main` 后，GitHub Actions 将已构建的页面和可预览的课堂资料部署到 GitHub Pages。
+## Sources · 资料说明
 
-## 学习平台与维护
+Unofficial study notes by a fellow student. Follow current Canvas instructions and complete your own work. Original materials retain their authors’ terms.
 
-[课程总览](https://yqia03.github.io/CityUHK-MScAI-Coursework/zh.html) · [共享模板仓库](https://github.com/yqia03/CityUHK-MScAI-Coursework)
+个人学习笔记，供同学查阅。课程要求以当期 Canvas 为准，请独立完成作业。原始材料的权利归相应作者。
 
-正文以 `content/` 为准。共享样式与导航在同步时更新。发布前重新生成 `docs/`，再核对作业、资料白名单与英文及手写速查表。公共模板与课程元数据的同步方法见总览仓库的 `platform/README.md`。
+[Code license · 代码许可](LICENSE) · [Credits · 来源与许可](THIRD_PARTY_NOTICES.md) · [Maintenance · 维护说明](References/maintenance.md) · [MScAI portfolio · 作品集](https://yqia03.github.io/CityUHK-MScAI-Coursework/)

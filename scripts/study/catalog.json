@@ -3,7 +3,7 @@
   "hub": "CityUHK-MScAI-Coursework",
   "courses": {
     "cs5486": {
-      "slug": "Intelligent_Systems-learning-notes-and-files-CityUHK-cs5486",
+      "slug": "Intelligent-Systems-CS5486-CityUHK",
       "short": "智能系统",
       "shortEn": "Systems"
     },
@@ -23,7 +23,7 @@
       "materials": "materials/",
       "refs": "references/",
       "unit": "讲",
-      "slug": "Machine_Learning-learning-notes-and-files-CityUHK-cs5489",
+      "slug": "Machine-Learning-CS5489-CityUHK",
       "zhTopics": "分类、神经网络、命名实体识别",
       "zhCaption": "Python 示例漏掉了人名中的一个词。9 个词中有 8 个标注正确，但按完整实体计算的 F1 只有 0.50。",
       "enTopics": "Classification, neural networks, named entity recognition",
@@ -250,17 +250,17 @@
       ]
     },
     "cs5494": {
-      "slug": "Topics-in-Generative-AI-learning-notes-and-files-CityUHK-cs5494",
+      "slug": "Topics-in-Generative-AI-CS5494-CityUHK",
       "short": "生成式 AI",
       "shortEn": "GenAI"
     },
     "cs5495": {
-      "slug": "Explainable_AI-learning-notes-and-files-CityUHK-cs5495",
+      "slug": "Explainable-AI-CS5495-CityUHK",
       "short": "可解释 AI",
       "shortEn": "XAI"
     },
     "cs6480": {
-      "slug": "AI-Oracles-for-Multiagent-Eco-Systems-cs6480-learning-notes",
+      "slug": "AI-Oracles-for-Multiagent-Economic-Systems-CS6480-CityUHK",
       "short": "多智能体",
       "shortEn": "Multiagent AI"
     }

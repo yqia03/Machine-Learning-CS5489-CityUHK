@@ -192,7 +192,7 @@ def build_assessments():
     for link in a.xpath('.//a[@href]'):
         p=link.get('href')
         if p.startswith('../materials/') and not p.startswith('../materials/#'):
-            target='materials/'+p[len('../materials/'):]; obj=next((it for g in resources.values() for it in g if it.get('path')==target),None)
+            target='materials/'+p[len('../materials/'):]; obj=next((it for g in resources.values() for it in g if it.get('path') and 'materials/'+pages_file_path(it['path'])==target),None)
             if obj:link.set('href',material_url(obj))
     # Preserve explicit task headings so assignment-scoped searches reach the correct section.
     index_passages(a,'assignments','作业与项目','assignments/','assignment','课程考核')
